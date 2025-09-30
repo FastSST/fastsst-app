@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recuperar Senha — FASTSST</title>
+
+  <!-- Fonte e Ícones -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Estilo: reutiliza o mesmo do cadastro/login -->
+  <link rel="stylesheet" href="style-auth.css" />
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-card fade-in" role="region" aria-labelledby="title">
+      <header class="auth-header">
+        <h1 id="title" class="app-title">
+          <span class="blue">FAST</span><span class="black">SST</span>
+        </h1>
+        <p class="subtitle">Informe seu e-mail para receber o link de recuperação</p>
+      </header>
+
+      <form id="resetForm" novalidate aria-describedby="formFeedback" aria-live="polite">
+        <!-- E-mail -->
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" inputmode="email"
+                 placeholder="usuario@empresa.com" autocomplete="email"
+                 required aria-describedby="emailError" />
+          <p class="field-error" id="emailError" role="status"></p>
+        </div>
+
+        <!-- Botão -->
+        <button type="submit" id="sendBtn" class="button-primary" disabled aria-disabled="true">
+          <span class="btn-label">Enviar link</span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+
+        <!-- Feedback -->
+        <p id="formFeedback" class="form-feedback" role="status"></p>
+
+        <!-- Ajuda -->
+        <p class="field-help" style="text-align:center; margin-top:.25rem;">
+          Se não encontrar o e-mail, verifique a pasta de spam.
+        </p>
+
+        <!-- Navegação secundária -->
+        <p class="alt-auth" style="margin-top: .75rem;">
+          <a href="index.html" class="link-primary"><i class="fa-solid fa-arrow-left-long" aria-hidden="true"></i> Voltar ao login</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <script src="script-recuperar.js" defer></script>
+</body>
+</html>

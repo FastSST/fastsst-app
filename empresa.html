@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Perfil da Empresa</title>
+
+  <link rel="stylesheet" href="style-home.css" />
+  <link rel="stylesheet" href="style-empresa.css" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <button class="menu-toggle" id="menu-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menu">
+      <i class="fas fa-bars"></i>
+    </button>
+    <h1 class="header-title"><span id="empresaNome">Empresa</span></h1>
+    <button class="user-icon" aria-label="Abrir perfil do usuário">
+      <i class="fas fa-user-circle"></i>
+    </button>
+  </header>
+
+  <!-- MENU LATERAL -->
+  <aside class="sidebar" id="sidebar" aria-hidden="true" role="dialog">
+    <button class="close-btn" id="close-btn" aria-label="Fechar menu"><span>&times;</span></button>
+    <nav class="sidebar-nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="home.html"><i class="fas fa-home"></i> <span>Início</span></a></li>
+        <li><a href="list-empresas.html"><i class="fas fa-building"></i> <span>Minhas Empresas</span></a></li>
+        <li><a href="list-funcionarios.html"><i class="fas fa-users"></i> <span>Funcionários</span></a></li>
+        <li><a href="#"><i class="fas fa-file-alt"></i> <span>Emissão Rápida</span></a></li>
+        <li><a href="#" id="logout-link"><i class="fas fa-sign-out-alt"></i> <span>Sair</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="overlay" id="overlay" hidden></div>
+
+  <!-- CONTEÚDO -->
+  <main class="content">
+    <section class="empresa-header">
+      <div class="logo" id="empresaLogo">VB</div>
+      <div>
+        <h2 id="empresaFantasia">Fantasia</h2>
+        <p id="empresaRazao">Razão Social Ltda</p>
+        <p class="cnpj" id="empresaCnpj">CNPJ: 00.000.000/0001-00</p>
+        <span class="badge status-ativa" id="empresaStatus">Ativa</span>
+      </div>
+    </section>
+
+    <section class="empresa-tabs">
+      <button class="tab active" data-tab="dados">Dados</button>
+      <button class="tab" data-tab="funcionarios">Funcionários</button>
+      <button class="tab" data-tab="documentos">Documentos</button>
+    </section>
+
+    <section class="empresa-content">
+      <div id="tab-dados" class="tab-panel active">
+        <h3>Informações Gerais</h3>
+        <ul>
+          <li><strong>Endereço:</strong> <span id="empresaEndereco">Rua Exemplo, 123</span></li>
+          <li><strong>Telefone:</strong> <span id="empresaTel">(11) 99999-9999</span></li>
+          <li><strong>E-mail:</strong> <span id="empresaEmail">contato@empresa.com</span></li>
+          <li><strong>Setor:</strong> <span id="empresaSetor">Transporte</span></li>
+        </ul>
+      </div>
+
+      <div id="tab-funcionarios" class="tab-panel">
+        <h3>Funcionários</h3>
+        <p>Total: <span id="empresaQtdFunc">220</span></p>
+          <button class="btn-primary" onclick="window.location.href='list-funcionarios.html'">
+             Ver lista de funcionários
+          </button>
+      </div>
+
+      <div id="tab-documentos" class="tab-panel">
+        <h3>Documentos</h3>
+        <ul>
+          <li>PGR — disponível</li>
+          <li>LTCAT — em elaboração</li>
+          <li>Ordens de Serviço — atualizadas</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="script-home.js" defer></script>
+  <script src="script-empresa.js" defer></script>
+  <script src="auth-guard.js"></script>
+
+</body>
+</html>

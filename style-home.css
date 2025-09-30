@@ -1,0 +1,268 @@
+/* ===== Tokens de Tema Claro ===== */
+:root{
+  --bg: #F7F8FB;
+  --surface: #FFFFFF;
+  --text: #111827;
+  --muted: #6B7280;
+  --border: #E5E7EB;
+
+  --primary: #1E3A8A;
+  --primary-ink: #FFFFFF;
+
+  --radius-lg: 16px;
+  --radius-md: 12px;
+
+  --shadow-xs: 0 1px 3px rgba(0,0,0,.08);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,.06);
+
+  --sp-2: .5rem;
+  --sp-3: .75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-7: 1.75rem;
+  --sp-8: 2rem;
+
+  --h1: clamp(1.1rem, .7rem + 2vw, 1.4rem);
+  --h2: 1rem;
+  --h3: .95rem;
+  --body: .95rem;
+  --small: .85rem;
+}
+
+*{ box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  margin: 0;
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background: --bg;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Header / AppBar ===== */
+.header{
+  position: sticky; top: 0; z-index: 50;
+  display: grid;
+  grid-template-columns: 42px 1fr 42px;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-title{
+  margin: 0;
+  font-size: var(--h1);
+  font-weight: 700;
+  letter-spacing: -.2px;
+  display: flex; align-items: center; gap: .4rem;
+}
+.greeting{ color: var(--muted); font-weight: 500; }
+.username{ color: var(--text); }
+
+.menu-toggle,
+.user-icon{
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 12px;
+  background: #F3F4F6; color: #111827;
+  cursor: pointer;
+  transition: background .12s ease, transform .06s ease;
+}
+.menu-toggle i, .user-icon i{ font-size: 16px; } /* ícones mais leves */
+.menu-toggle:hover, .user-icon:hover{ background: #E5E7EB; }
+.menu-toggle:active, .user-icon:active{ transform: translateY(1px); }
+.menu-toggle:focus-visible, .user-icon:focus-visible{
+  outline: 2px solid #60A5FA; outline-offset: 2px;
+}
+
+/* ===== Sidebar ===== */
+.sidebar{
+  position: fixed; inset: 0 auto 0 0;
+  width: min(86vw, 320px);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  transform: translateX(-100%);
+  transition: transform .22s ease;
+  box-shadow: var(--shadow-sm);
+  z-index: 100;
+  display: flex; flex-direction: column;
+  padding: var(--sp-6) var(--sp-4);
+}
+.sidebar.active{ transform: translateX(0); }
+
+/* botão fechar no topo direito, discreto */
+.close-btn{
+  position: absolute;
+  top: 10px; right: 10px;
+  background: #F3F4F6; border: 0; border-radius: 10px;
+  width: 36px; height: 36px; cursor: pointer;
+  display: grid; place-items: center;
+}
+.close-btn:hover{ background: #E5E7EB; }
+.close-btn:focus-visible{ outline: 2px solid #60A5FA; outline-offset: 2px; }
+
+/* título opcional do menu (se usar <h2 class="sidebar-title">Menu</h2>) */
+.sidebar-title{
+  margin: 0 0 var(--sp-3); font-size: .9rem; color: var(--muted); font-weight: 600;
+}
+
+.sidebar-nav ul{
+  list-style: none; padding: 0; margin: var(--sp-4) 0 0;
+  display: grid; gap: 1rem; /* mais respiro entre itens */
+}
+.sidebar-nav a{
+  display: grid; grid-template-columns: 24px 1fr; align-items: center; gap: .75rem;
+  padding: .75rem .75rem; border-radius: 10px;
+  color: var(--text); text-decoration: none;
+  transition: background .12s ease, transform .06s ease;
+}
+.sidebar-nav a i{ font-size: 18px; color: #0F172A; }
+.sidebar-nav a:hover, .sidebar-nav a:focus{ background: #F3F4F6; }
+.sidebar-nav a:active{ transform: scale(.98); }
+
+/* Overlay */
+.overlay{
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.35);
+  opacity: 0; pointer-events: none;
+  transition: opacity .18s ease;
+  z-index: 90;
+}
+.overlay.active{ opacity: 1; pointer-events: auto; }
+.overlay[hidden]{ display: none; }
+
+/* ===== Conteúdo ===== */
+.content{
+  padding: var(--sp-6) var(--sp-4) var(--sp-8);
+}
+
+/* Cards de métricas */
+.cards{
+  display: grid; gap: var(--sp-4);
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 420px){
+  .cards{ grid-template-columns: 1fr; }
+}
+
+.card{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-5);
+  box-shadow: var(--shadow-xs); /* sombra mais sutil */
+  transition: transform .06s ease, box-shadow .12s ease, background .12s ease;
+}
+.card h2{
+  font-size: var(--h2);
+  margin: 0 0 .35rem;
+  color: #374151; /* título mais claro */
+  font-weight: 600;
+}
+.card p{ margin: 0; color: var(--muted); font-size: var(--small); }
+.kpi{
+  display: inline-block;
+  font-size: clamp(1.25rem, .8rem + 3vw, 2rem);
+  color: var(--primary);
+  font-weight: 800;
+  margin-left: .25rem;
+}
+.card:active{ transform: scale(.99); }
+
+/* ===== Lista de Ações ===== */
+.menu-options{
+  margin-top: var(--sp-6);
+  display: grid; gap: var(--sp-4);
+}
+.option{
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: transform .06s ease, background .12s ease, border-color .12s ease;
+  min-height: 64px; /* hit area iOS/Android */
+}
+.option:hover{ background: #F9FAFB; border-color: #D1D5DB; }
+.option:active{ transform: translateY(1px); }
+.option i{ color: var(--primary); font-size: 1.2rem; }
+
+.option h3{
+  margin: 0 0 .2rem; font-size: var(--h3); font-weight: 700; color: #111827;
+}
+.option p{
+  margin: 0; font-size: var(--small); color: var(--muted);
+}
+
+/* Setinha: funciona com seu HTML atual (› via ::after)
+   e, se você inserir um <i class="fa-solid fa-chevron-right chev"></i>,
+   damos preferência ao ícone e escondemos o ::after. */
+.option::after{
+  content: "›";
+  font-size: 1.2rem; color: #9CA3AF;
+}
+.option .chev{ color: #9CA3AF; font-size: 1rem; }
+.option .chev + *{ display: none; } /* segurança para não duplicar */
+
+/* ===== Acessibilidade Global ===== */
+:focus-visible{ outline: 2px solid #60A5FA; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce){
+  .sidebar, .overlay, .option, .card{ transition: none; }
+}
+
+/* === Botões Globais === */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: #1E3A8A;
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: .65rem 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,.1);
+  transition: background .2s, transform .1s;
+}
+.btn-primary:hover { background: #1D4ED8; }
+.btn-primary:active { transform: scale(.97); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: #fff;
+  border: 2px solid #1E3A8A;
+  color: #1E3A8A;
+  border-radius: 12px;
+  padding: .6rem 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .2s;
+}
+.btn-outline:hover { background: #EFF6FF; }
+
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  background: none;
+  border: none;
+  color: #1E3A8A;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.btn-link:hover { color: #1D4ED8; }

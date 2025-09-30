@@ -1,0 +1,131 @@
+/* ====== FILTROS ====== */
+.filters {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 1rem;
+}
+
+.searchbox {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  background: #F9FAFB;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: .5rem 1rem;
+}
+.searchbox i { color: #6B7280; }
+.searchbox input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: .95rem;
+}
+.searchbox .clear-btn {
+  background: none; border: none; color: #6B7280; cursor: pointer; font-size: 1rem; padding: 0;
+}
+
+.filter-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.select-label { display: grid; gap: .25rem; font-size: .85rem; color: #374151; }
+.select-label select {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .5rem .75rem;
+  font-size: .95rem;
+  background: #fff;
+  color: #111827;
+}
+
+/* Botão Novo alinhado à direita */
+.filter-row .btn-primary { margin-left: auto; }
+
+/* ====== ESTADOS ====== */
+.state {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  padding: 1rem; margin-bottom: 1rem; text-align: center;
+}
+.state-error { color: #DC2626; }
+.state-empty { color: #6B7280; }
+
+.spinner {
+  width: 20px; height: 20px; border: 2px solid #E5E7EB; border-top-color: #1E3A8A;
+  border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; vertical-align: middle; margin-right: .5rem;
+}
+@keyframes spin { to { transform: rotate(360deg);} }
+
+/* ====== GRID DE CARDS ====== */
+.card-grid { display: grid; grid-template-columns: 1fr; gap: .75rem; }
+@media (min-width: 560px){ .card-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px){ .card-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.card-item {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-xs);
+  padding: .9rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: .9rem;
+}
+
+/* “logo” com iniciais (quadrado, como na página de empresas) */
+.card-logo {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: #E5E7EB; color: #111827; font-weight: 700;
+  display: grid; place-items: center; user-select: none;
+}
+
+/* bloco central */
+.card-main { display: grid; gap: .35rem; }
+.card-title { margin: 0; font-size: 1.05rem; font-weight: 800; line-height: 1.1; }
+.card-sub   { margin: 0; font-size: .9rem; color: #6B7280; }
+.card-meta  { margin: 0; font-size: .85rem; color: #374151; display: flex; align-items: center; gap: .5rem; }
+
+/* badge de status */
+.badge {
+  display: inline-flex; align-items: center; gap: .25rem;
+  padding: .2rem .5rem; border-radius: 999px; font-size: .75rem; font-weight: 600;
+  border: 1px solid transparent;
+}
+.badge.ativo   { background:#ECFDF5; color:#065F46; border-color:#A7F3D0; }
+.badge.inativo { background:#FEF2F2; color:#7F1D1D; border-color:#FECACA; }
+
+/* ações à direita */
+.card-actions { display: grid; grid-auto-flow: column; gap: .5rem; align-content: start; }
+.icon-btn {
+  background: #F3F4F6; border: 1px solid #E5E7EB; color:#374151;
+  padding: .55rem .6rem; border-radius: 10px; cursor: pointer;
+  transition: background .2s, transform .06s;
+}
+.icon-btn:hover { background:#E5E7EB; }
+.icon-btn:active { transform: scale(.97); }
+
+/* ====== BOTÕES PADRÃO ====== */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: #1E3A8A; color: #fff; border: none; border-radius: 999px;
+  padding: .65rem 1rem; font-weight: 600; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,.1); transition: background .2s, transform .1s;
+}
+.btn-primary:hover { background:#1D4ED8; }
+.btn-primary:active { transform: scale(.97); }
+
+.btn-secondary {
+  display:inline-flex; align-items:center; gap:.5rem;
+  background:#fff; border:2px solid #1E3A8A; color:#1E3A8A; border-radius:12px;
+  padding:.6rem 1rem; font-weight:600; cursor:pointer; transition:all .2s;
+}
+.btn-secondary:hover{ background:#EFF6FF; }
+
+.btn-link { background:none; border:none; color:#1E3A8A; cursor:pointer; text-decoration:underline; }
+
+/* remover sublinhado de <a> botões */
+a.btn-primary, a.btn-secondary, a.btn-link { text-decoration: none; }
+a.btn-primary:hover, a.btn-secondary:hover, a.btn-link:hover { text-decoration: none; }

@@ -1,0 +1,63 @@
+/* Card superior do perfil */
+.perfil-card{
+  background:#fff; border:1px solid var(--border); border-radius:16px;
+  box-shadow:var(--shadow-sm); padding:1rem; margin-bottom:1rem;
+  display:grid; grid-template-columns:auto 1fr auto; gap:1rem; align-items:center;
+}
+.avatar{
+  width:56px; height:56px; border-radius:12px; background:#E5E7EB; color:#111827;
+  display:grid; place-items:center; font-size:1.2rem; font-weight:800; user-select:none;
+}
+.perfil-main h2{ margin:.1rem 0; font-size:1.25rem; }
+.perfil-sub{ margin:.15rem 0; color:#6B7280; }
+.perfil-meta{ display:flex; align-items:center; gap:.5rem; color:#374151; font-size:.9rem; }
+.perfil-meta .dot{ opacity:.5; }
+
+.badge{
+  padding:.2rem .6rem; border-radius:999px; font-weight:700; font-size:.75rem;
+  border:1px solid transparent;
+}
+.badge.ativo{ background:#ECFDF5; border-color:#A7F3D0; color:#065F46; }
+.badge.inativo{ background:#FEF2F2; border-color:#FECACA; color:#7F1D1D; }
+
+.perfil-actions{ display:flex; gap:.5rem; align-items:center; }
+.btn-secondary{
+  display:inline-flex; align-items:center; gap:.5rem;
+  background:#fff; border:2px solid var(--border); color:#111827;
+  border-radius:12px; padding:.6rem 1rem; font-weight:600; cursor:pointer;
+}
+.btn-secondary:hover{ background:#F9FAFB; }
+
+/* Abas */
+.tabs{ display:flex; gap:.5rem; margin-bottom:.75rem; }
+.tab{
+  flex:1; padding:.6rem; border:1px solid var(--border); border-radius:10px;
+  background:#F9FAFB; cursor:pointer; font-weight:600;
+}
+.tab.active{ background:#1E3A8A; color:#fff; border-color:#1E3A8A; }
+
+/* Painéis */
+.tab-panels .panel{
+  display:none; background:#fff; border:1px solid var(--border); border-radius:16px;
+  box-shadow:var(--shadow-sm); padding:1rem;
+}
+.tab-panels .panel.active{ display:block; }
+
+/* Grid de dados */
+.grid-2{ display:grid; gap:.75rem; grid-template-columns:1fr 1fr; }
+@media (max-width:720px){ .grid-2{ grid-template-columns:1fr; } }
+.item{ display:flex; gap:.5rem; }
+.item .label{ width:130px; color:#6B7280; }
+
+/* Documentos */
+.doc-list{ list-style:none; padding:0; margin:.25rem 0 1rem; display:grid; gap:.5rem; }
+.doc-list li{ display:flex; align-items:center; gap:.5rem; color:#374151; }
+
+/* Timeline */
+.timeline{ list-style:none; padding:0; margin:0; display:grid; gap:.6rem; }
+.timeline li{
+  display:grid; grid-template-columns: 16px 1fr; gap:.5rem; align-items:flex-start;
+}
+.timeline li::before{
+  content:''; width:10px; height:10px; border-radius:999px; background:#1E3A8A; margin-top:.35rem;
+}

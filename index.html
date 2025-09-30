@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FASTSST - Login</title>
+
+  <!-- Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container fade-in">
+    <header class="branding" aria-label="Identidade do aplicativo">
+      <h1 class="app-title"><span class="blue">FAST</span><span class="black">SST</span></h1>
+      <p class="subtitle">Gere seus documentos em<br> poucos minutos!</p>
+    </header>
+
+    <form id="loginForm" novalidate aria-describedby="formFeedback" aria-live="polite">
+      <!-- E-mail -->
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email"
+               placeholder="ex: usuario@empresa.com" required aria-describedby="emailError" />
+        <p class="field-error" id="emailError" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- Senha -->
+      <div class="field">
+        <label for="password">Senha</label>
+        <div class="password-container">
+          <input id="password" name="password" type="password" autocomplete="current-password"
+                 placeholder="Digite sua senha" required aria-describedby="passwordError" />
+          <button type="button" class="toggle-password" id="togglePassword" aria-label="Mostrar senha" aria-pressed="false">
+            <i class="fa-solid fa-eye" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p class="field-error" id="passwordError" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- Botão -->
+      <button type="submit" id="loginBtn" class="button-primary" disabled aria-disabled="true">
+        <span class="btn-label">Entrar</span>
+        <span class="btn-spinner" aria-hidden="true"></span>
+      </button>
+
+      <!-- Feedback geral -->
+      <p id="formFeedback" class="form-feedback" role="status"></p>
+    </form>
+
+    <!-- Links auxiliares -->
+    <nav class="auth-links" aria-label="Ações adicionais">
+      <p class="register">
+        Ainda não tenho conta:
+        <a href="cadastro-usuario.html" class="link-primary">Criar Conta</a>
+      </p>
+      <p class="forgot">
+        <a href="recuperar-senha.html" class="link-muted">Esqueceu a senha?</a>
+      </p>
+    </nav>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+

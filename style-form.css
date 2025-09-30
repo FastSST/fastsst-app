@@ -1,0 +1,61 @@
+/* Card do formulário */
+.form-card{
+  background:#fff; border:1px solid var(--border);
+  border-radius:16px; box-shadow: var(--shadow-sm);
+  padding: var(--sp-6);
+}
+.form-card-header{
+  display:flex; justify-content:space-between; align-items:center;
+  gap:1rem; margin-bottom: 1rem;
+}
+.form-card-header h2{ margin:0; font-size:1.1rem; display:flex; gap:.5rem; align-items:center; }
+
+/* Grids responsivos */
+.grid-2{ display:grid; gap:1rem; grid-template-columns: 1fr 1fr; }
+.grid-3{ display:grid; gap:1rem; grid-template-columns: 1fr 1fr 1fr; }
+@media (max-width:720px){
+  .grid-2, .grid-3{ grid-template-columns: 1fr; }
+}
+
+.section-title{ margin: 1rem 0 .25rem; font-size: 1rem; color:#374151; }
+
+/* Campos */
+.field{ display:grid; gap:.35rem; }
+label{ font-weight:600; color:#374151; }
+input, select{
+  width:100%; padding:.85rem 1rem; border:1px solid var(--border);
+  border-radius:12px; background:#F9FAFB; color:var(--text);
+  outline:none; transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+input::placeholder{ color:#9CA3AF; }
+input:focus, select:focus{
+  background:#fff; border-color:#93C5FD; box-shadow: 0 0 0 3px rgba(59,130,246,.15);
+}
+.field-error{ margin:0; min-height:1em; font-size:.85rem; color:#DC2626; }
+
+/* Ações */
+.form-actions{
+  display:flex; gap:.75rem; justify-content:flex-end; margin-top: .5rem;
+}
+.button-primary{ /* reutiliza padrão global se você já tem; coloquei aqui por segurança */
+  position: relative; display:inline-flex; align-items:center; gap:.5rem;
+  padding:.85rem 1rem; border:0; border-radius:999px; background:var(--primary); color:#fff;
+  cursor:pointer; font-weight:700;
+}
+.button-primary[disabled]{ background:#CBD5E1; cursor:not-allowed; }
+.btn-spinner{
+  display:none; width:18px; height:18px; border-radius:50%;
+  border:2px solid rgba(255,255,255,.55); border-top-color:#FFF; animation: spin .75s linear infinite;
+}
+.button-primary.loading .btn-label{ opacity:0; }
+.button-primary.loading .btn-spinner{ display:inline-block; }
+@keyframes spin{ to{ transform: rotate(360deg);} }
+
+.btn-outline{
+  display:inline-flex; align-items:center; gap:.5rem;
+  background:#fff; border:2px solid var(--border); color:#111827; border-radius:12px; padding:.75rem 1rem; cursor:pointer;
+}
+.btn-outline:hover{ background:#F9FAFB; }
+
+.form-feedback{ margin:.25rem 0 0; text-align:right; font-weight:600; }
+.form-feedback.success{ color:#16A34A; } .form-feedback.error{ color:#DC2626; }

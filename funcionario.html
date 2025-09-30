@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Perfil do Funcionário</title>
+
+  <link rel="stylesheet" href="style-home.css" />
+  <link rel="stylesheet" href="style-funcionario.css" />
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <!-- Proteção de sessão -->
+  <script src="auth-guard.js"></script>
+
+  <!-- HEADER -->
+  <header class="header">
+    <button class="menu-toggle" id="menu-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menu">
+      <i class="fas fa-bars"></i>
+    </button>
+    <h1 class="header-title"><span id="funcHeader">Funcionário</span></h1>
+    <button class="user-icon" aria-label="Perfil do usuário">
+      <i class="fas fa-user-circle"></i>
+    </button>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar" aria-hidden="true" role="dialog" aria-label="Menu lateral">
+    <button class="close-btn" id="close-btn" aria-label="Fechar menu"><span>&times;</span></button>
+    <nav class="sidebar-nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="home.html"><i class="fas fa-home"></i> <span>Início</span></a></li>
+        <li><a href="list-empresas.html"><i class="fas fa-building"></i> <span>Minhas Empresas</span></a></li>
+        <li><a href="list-funcionarios.html"><i class="fas fa-users"></i> <span>Funcionários</span></a></li>
+        <li><a href="#"><i class="fas fa-file-alt"></i> <span>Emissão Rápida</span></a></li>
+        <li><a href="#" id="logout-link"><i class="fas fa-sign-out-alt"></i> <span>Sair</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="overlay" id="overlay" hidden></div>
+
+  <!-- CONTEÚDO -->
+  <main class="content">
+    <!-- Header do perfil -->
+    <section class="perfil-card">
+      <div class="avatar" id="funcAvatar">??</div>
+      <div class="perfil-main">
+        <h2 id="funcNome">Nome do Funcionário</h2>
+        <p class="perfil-sub" id="funcEmpresa">Empresa • CPF <span id="funcCPF">—</span></p>
+        <div class="perfil-meta">
+          <span class="badge" id="funcStatus">Ativo</span>
+          <span class="dot">•</span>
+          Matrícula: <strong id="funcMatricula">—</strong>
+        </div>
+      </div>
+      <div class="perfil-actions">
+        <a id="btnEditar" class="btn-secondary"><i class="fa-regular fa-pen-to-square"></i> Editar</a>
+        <a href="list-funcionarios.html" class="btn-secondary"><i class="fa-solid fa-arrow-left-long"></i> Voltar</a>
+      </div>
+    </section>
+
+    <!-- Abas -->
+    <section class="tabs">
+      <button class="tab active" data-tab="dados">Dados</button>
+      <button class="tab" data-tab="documentos">Documentos</button>
+      <button class="tab" data-tab="historico">Histórico</button>
+    </section>
+
+    <!-- Conteúdo das abas -->
+    <section class="tab-panels">
+      <!-- DADOS -->
+      <div id="tab-dados" class="panel active">
+        <h3>Informações Gerais</h3>
+        <div class="grid-2">
+          <div class="item"><span class="label">Nome</span><span id="d_nome">—</span></div>
+          <div class="item"><span class="label">Empresa</span><span id="d_empresa">—</span></div>
+          <div class="item"><span class="label">CPF</span><span id="d_cpf">—</span></div>
+          <div class="item"><span class="label">Nascimento</span><span id="d_nascimento">—</span></div>
+          <div class="item"><span class="label">Matrícula</span><span id="d_registro">—</span></div>
+          <div class="item"><span class="label">Função</span><span id="d_funcao">—</span></div>
+          <div class="item"><span class="label">Admissão</span><span id="d_admissao">—</span></div>
+          <div class="item"><span class="label">Status</span><span id="d_status">—</span></div>
+          <div class="item"><span class="label">E-mail</span><span id="d_email">—</span></div>
+          <div class="item"><span class="label">Telefone</span><span id="d_tel">—</span></div>
+          <div class="item"><span class="label">Sexo</span><span id="d_sexo">—</span></div>
+        </div>
+      </div>
+
+      <!-- DOCUMENTOS -->
+      <div id="tab-documentos" class="panel">
+        <h3>Documentos</h3>
+        <ul class="doc-list">
+          <li><i class="fa-regular fa-file-lines"></i> ASO (Admissional/Periódico) — <em>não enviado</em></li>
+          <li><i class="fa-regular fa-file-lines"></i> Treinamentos — <em>pendente</em></li>
+          <li><i class="fa-regular fa-file-lines"></i> Ordens de Serviço — <em>atualizado</em></li>
+        </ul>
+        <button class="btn-primary" id="btnGerarDoc"><i class="fa-solid fa-bolt"></i> Emissão rápida</button>
+      </div>
+
+      <!-- HISTÓRICO -->
+      <div id="tab-historico" class="panel">
+        <h3>Histórico</h3>
+        <ol class="timeline" id="histList">
+          <!-- preenchido via JS -->
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <script src="script-home.js" defer></script>
+  <script src="script-funcionario.js" defer></script>
+</body>
+</html>
